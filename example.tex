@@ -1,0 +1,269 @@
+\documentclass[sigconf,screen,review,anonymous]{acmart}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{soul}
+\usepackage{subfig}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{threeparttable}
+\usepackage{placeins}
+\usepackage{cuted}
+\setlength\stripsep{0pt}
+\usepackage{tabularx}
+\usepackage{pifont}
+\usepackage{microtype}
+\usepackage[capitalize,noabbrev]{cleveref}
+% --- compact table preset ---
+\newcommand{\tabletight}{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.85}}
+
+\captionsetup{
+  font=normalfont,
+  labelfont=normalfont,
+  labelsep=colon
+}
+
+% --- symbols for tables ---
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\pmark}{$\triangle$}
+
+% --- Reviewer colors ---
+\definecolor{R1blue}{HTML}{1A73E8}
+\definecolor{R2purple}{HTML}{7E57C2}
+\definecolor{R3orange}{HTML}{E8710A}
+\definecolor{R4teal}{HTML}{008C8C}
+
+% --- Title in header (saves body space) ---
+\newcommand{\RebuttalTitle}{Example Rebuttal Title: A Demonstration of the Template Format --- Rebuttal}
+\newcommand{\RebuttalID}{No. XXXX}
+
+\title{\RebuttalTitle}
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{}}
+\acmSubmissionID{\RebuttalID}
+
+\geometry{top=56pt, bottom=48pt, includehead, includefoot=false, includeheadfoot=false}
+
+\makeatletter
+
+% Suppress printed title/author block
+\AtBeginMaketitle{%
+  \def\@mkauthors{}%
+}
+
+% Redefine page styles with title + submission ID in header
+\AtBeginDocument{%
+  \fancypagestyle{firstpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{\ACM@linecountL\@headfootfont\shorttitle}%
+    \fancyhead[R]{\@headfootfont Submission ID: \@acmSubmissionID\ACM@linecountR}%
+    \fancyfoot[C]{}%
+  }%
+  \fancypagestyle{standardpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{\ACM@linecountL\@headfootfont\shorttitle}%
+    \fancyhead[R]{\@headfootfont Submission ID: \@acmSubmissionID\ACM@linecountR}%
+    \fancyfoot[C]{}%
+  }%
+  \pagestyle{standardpagestyle}%
+}
+
+\makeatother
+
+% ============================================================
+% Teaserfigure: Supplemental table before \begin{document}
+% ============================================================
+\begin{teaserfigure}
+  \centering
+  \scriptsize
+  \captionof{table}{Supplemental comparison template: representative summary table for reviewer response.
+    Sections are color-coded by reviewer and kept in a format suitable for sharing.}
+  \label{tab:supplemental}
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{0.94}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
+    l@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c
+    @{\hspace{18pt}}
+    l@{\hspace{6pt}}c@{\hspace{6pt}}c
+    @{\hspace{18pt}}
+    c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c
+    @{}}
+    \toprule
+    \multicolumn{4}{@{}c@{\hspace{18pt}}}{\textcolor{R1blue}{\textbf{A. Placeholder Results [R1Q5]}}} &
+    \multicolumn{3}{@{}c@{\hspace{18pt}}}{\textcolor{R1blue}{\textbf{B. Placeholder Metric [R1Q2]}}} &
+    \multicolumn{5}{@{}c@{}}{\textcolor{R2purple}{\textbf{C. Placeholder Ablation [R2Q4]}}} \\
+    \midrule
+    Category    & Ref. A & Ref. B  & $\Delta$  &
+    Setting     & Metric-A$\downarrow$ & Metric-B$\downarrow$ &
+    Units & Score & Steps & Score & Cost \\
+    \midrule
+    Subset-A (n) & -- & -- & $\pm$-- &
+    Baseline    & -- & -- &
+    n    & -- & 1  & -- & -- \\
+    Subset-B (n) & -- & -- & $\pm$-- &
+    Variant-A   & -- & -- &
+    n    & -- & 2  & -- & -- \\
+    Subset-C (n) & -- & -- & $\pm$-- &
+    Variant-B   & -- & -- &
+    n    & -- & 3  & -- & -- \\
+    Subset-D (n) & -- & -- & $\pm$-- &
+    Variant-C   & -- & -- &
+    n    & -- & 5  & -- & -- \\
+    \textbf{Avg} & \textbf{--} & \textbf{--} & \textbf{$\pm$--} &
+    \textbf{Template} & \textbf{--} & \textbf{--} &
+    n   & -- & 10 & -- & -- \\
+    \bottomrule
+  \end{tabular*}
+\vspace{10pt}
+\end{teaserfigure}
+
+% ============================================================
+% Document Body
+% ============================================================
+\begin{document}
+\setlength{\parindent}{0pt}
+\maketitle
+
+% --- Second supplemental table (in-body) ---
+\begin{center}
+  \centering
+  \tiny
+  \captionof{table}{Supplemental comparison template: additional entries for the shared rebuttal format.}
+  \label{tab:supplemental2}
+  \setlength{\tabcolsep}{1.2pt}
+  \renewcommand{\arraystretch}{0.88}
+  \resizebox{0.82\columnwidth}{!}{%
+    \begin{tabular}{@{}lcc@{\hspace{6pt}}lcccc@{}}
+      \toprule
+      \multicolumn{3}{c}{\textcolor{R2purple}{\textbf{D. Baseline Comparison [R2Q7]}}} &
+      \multicolumn{5}{c}{\textcolor{R4teal}{\textbf{E. Stronger Backbones [R4Q4]}}} \\
+      \midrule
+      Method & Group-A & Group-B & Method & A1 & A2 & A3 & A4 \\
+      \midrule
+      Reference    & -- & -- & Placeholder  & -- & -- & -- & -- \\
+      Variant-D    & -- & -- & Variant-A    & -- & -- & -- & -- \\
+      \textbf{Template}& \textbf{--} & \textbf{--} &
+      \textbf{Template}& \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{center}
+
+% --- Opening Acknowledgment ---
+We thank the reviewers for their constructive and thoughtful feedback. We appreciate the comments on clarity, organization, and the balance between completeness and brevity. The template keeps the response structure intact while removing manuscript-specific details, and the sections below show how a public rebuttal can remain useful without exposing private content.
+
+% ============================================================
+% To All Reviewers
+% ============================================================
+{
+\centering\textbf{------------------To All Reviewers------------------}
+\par
+}
+
+\textbf{\textcolor{R1blue}{R1} Q6, \textcolor{R4teal}{R4} Q4: Scope of claims and generalization across settings.}
+We keep the claim scope intentionally narrow in the public template and refer readers to Table~\ref{tab:supplemental2}E for a structured placeholder comparison. In the final manuscript, the wording should state the evaluation scope explicitly, avoid over-generalization, and reserve any broader claim for the private submission rather than the shared rebuttal.
+
+\textbf{\textcolor{R1blue}{R1} Q5, \textcolor{R2purple}{R2} Q2: Robustness on broader benchmarks and conditions.}
+The public template keeps this section generic and points to Table~\ref{tab:supplemental}A as a format example. In a shared rebuttal structure, this paragraph should communicate that extra evidence exists without exposing the underlying benchmark identity, data split, or any result values.
+
+\textbf{\textcolor{R1blue}{R1} Q1, \textcolor{R3orange}{R3} Q1,Q3,Q5: Editorial improvements and formatting.}
+We sincerely thank the reviewers for these detailed and actionable suggestions. In the final version, we will: (a) audit the tables so the emphasis style is consistent; (b) keep cross-references, labels, and section names uniform; and (c) tighten spacing and wording so the format remains readable, compact, and easy to reuse as a public template.
+
+\textbf{\textcolor{R1blue}{R1} Q3,Q4, \textcolor{R2purple}{R2} Q6: Computational efficiency and statistical rigor.}
+The template keeps this discussion high level. A reusable rebuttal should mention that efficiency and variability were considered, while leaving the exact timing, memory, significance testing, and scale details out of the shared source so the file can be safely published.
+
+% ============================================================
+% To Reviewer R1
+% ============================================================
+{
+\centering\textbf{------------------To Reviewer \textcolor{R1blue}{R1(xxxx)}------------------}
+\par
+}
+
+\textbf{Q2: Prediction calibration and reliability.}
+We evaluate the reliability discussion using generic template language and refer to Table~\ref{tab:supplemental}B as an illustration of how a rebuttal can point to supporting evidence. The shared version should avoid exposing the particular calibration method, metric names, or any direct comparison outcome.
+
+% ============================================================
+% To Reviewer R2
+% ============================================================
+{
+\centering\textbf{------------------To Reviewer \textcolor{R2purple}{R2(yyyy)}------------------}
+\par
+}
+
+\textbf{Q1: Clarification of technical terminology.}
+We appreciate this careful observation. In the shared template, this response should stay generic and explain terminology only at the level needed for the rebuttal format, without revealing whether the underlying manuscript uses a particular optimization family, training strategy, or implementation detail.
+
+\textbf{Q3: End-to-end implementation details of the core computation.}
+The public version should not state how the internal pipeline is implemented or what computational treatment is used. A safer generic response is to say that the manuscript will clarify the implementation path in the main paper, while the rebuttal itself remains format-oriented rather than method-revealing.
+
+\textbf{Q4-Q5: Sensitivity to computational budget and design choices.}
+This section can remain as a placeholder describing that budget sensitivity was checked. For a public template, the wording should avoid naming the budget axis, the smallest configuration, or any observed scaling law, and should instead emphasize how to report such sensitivity in a rebuttal.
+
+\textbf{Q7: Positioning relative to concurrent publications.}
+We keep this section generic and refer to Table~\ref{tab:supplemental2}D only as a layout example. The public template should not mention the identity of any concurrent work, the exact comparison protocol, or any aggregated outcome.
+
+% ============================================================
+% To Reviewer R3
+% ============================================================
+{
+\centering\textbf{------------------To Reviewer \textcolor{R3orange}{R3(zzzz)}------------------}
+\par
+}
+
+\textbf{Q2: Accessibility of the method illustration.}
+We fully agree that a more concrete illustration would benefit reader understanding. In the shared template, this paragraph should stay format-focused: it can promise that an explanatory walkthrough will be added in the final manuscript, without showing the actual data path or intermediate states.
+
+\textbf{Q4: Hyperparameter configuration and sensitivity.}
+The shared version should not list concrete hyperparameter values. If this section is retained, it should simply note that the rebuttal may refer to a sensitivity analysis and that the actual values belong in the private manuscript or supplement, not in the open template.
+
+% ============================================================
+% To Reviewer R4
+% ============================================================
+{
+\centering\textbf{------------------To Reviewer \textcolor{R4teal}{R4(wwww)}------------------}
+\par
+}
+
+\textbf{Q1: Novelty and differentiation from prior art.}
+We respectfully elaborate on the distinction section in a way that is safe to share publicly. The open template can mention only that novelty should be stated clearly, compared at a high level against prior work, and summarized in a compact comparison table without disclosing the actual technical differentiator.
+
+\textbf{Q2: Properties of the post-processing transformation.}
+The public template should avoid describing any specific post-processing transform or downstream effect. A safer wording is to say that the rebuttal may explain why a transformation is not trivial, while the actual mechanism and diagnostics are kept inside the confidential manuscript.
+
+\textbf{Q3: Supporting evidence and candidate handling.}
+(i) This placeholder demonstrates how one might refer to a comparison strategy without naming the actual approach or reporting outcomes. (ii) This placeholder demonstrates how one might mention candidate-pool behavior at a high level without exposing the benchmark, the truncation level, or any exact percentages. A case-by-case analysis can still be described in principle, but the public template should omit the concrete numbers.
+
+% ============================================================
+% Example figure (using TikZ -- no external file needed)
+% ============================================================
+\begin{center}
+  \vspace{5pt}
+  \centering
+  \begin{tikzpicture}
+    \draw[fill=gray!15, draw=gray!50] (0,0) rectangle (\columnwidth, 2.5cm);
+    \node at (\columnwidth/2, 1.25cm) {\footnotesize (Example figure placeholder --- replace with \texttt{\textbackslash includegraphics\{...\}})};
+  \end{tikzpicture}
+  \captionof{figure}{Example diagnostic figure: per-category effect analysis (left) and per-sample distribution (right).}
+  \label{fig:example}
+  \vspace{5pt}
+\end{center}
+
+\end{document}
+D
